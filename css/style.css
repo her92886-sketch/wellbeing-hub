@@ -35,7 +35,7 @@ body {
 }
 
 h1, h2, h3 { color: var(--green-dark); line-height: 1.25; }
-a { color: var(--green); }
+a { color: var(--green-dark); }  /* 8:1 contrast on pale backgrounds (was 4.43:1, failed WCAG 1.4.3) */
 img { max-width: 100%; height: auto; }
 
 /* Visible focus outline for keyboard users (WCAG 2.4.7 Focus Visible) */
