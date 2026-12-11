@@ -1,0 +1,284 @@
+/* =========================================================
+   Community Wellbeing Hub - main stylesheet
+   Approach: MOBILE-FIRST. Base styles are for small screens,
+   then @media (min-width: ...) rules add layout for bigger screens.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (CSS custom properties) ----------
+   Defining colours once keeps the site visually consistent
+   (Nielsen heuristic 4: consistency and standards).
+   All text/background pairs below meet WCAG AA contrast (4.5:1+). */
+:root {
+  --green-dark: #1f5135;   /* headings, header background */
+  --green: #2e7d4f;        /* buttons, links */
+  --green-light: #e7f3ec;  /* soft backgrounds */
+  --text: #1d1d1d;
+  --text-muted: #4a4a4a;
+  --bg: #ffffff;
+  --border: #c9d6ce;
+  --focus: #ffbf47;        /* high-visibility keyboard focus colour */
+  --error: #b00020;
+  --radius: 10px;
+  --max-width: 1100px;
+}
+
+/* ---------- 2. Base / reset ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;      /* 17px - slightly larger for readability */
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 { color: var(--green-dark); line-height: 1.25; }
+a { color: var(--green); }
+img { max-width: 100%; height: auto; }
+
+/* Visible focus outline for keyboard users (WCAG 2.4.7 Focus Visible) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it (WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--focus);
+  color: #000;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* Text for screen readers only, e.g. "Book a place for Chair Yoga"
+   so every "Book" link makes sense out of context (WCAG 2.4.4) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------- 3. Header and hamburger navigation ---------- */
+.site-header {
+  background: var(--green-dark);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+/* Hamburger button - only shown on small screens */
+.menu-toggle {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 44px;          /* 44px minimum touch target (WCAG 2.5.5) */
+}
+
+/* Nav list is hidden on mobile until the menu is opened */
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  width: 100%;
+}
+
+/* JavaScript adds .open when the hamburger is pressed */
+.main-nav.open ul { display: block; }
+
+.main-nav { width: 100%; }
+
+.main-nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.75rem 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Shows the user which page they are on (heuristic 1: visibility of system status) */
+.main-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover { background: var(--green-dark); }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--green-dark);
+  border: 2px solid var(--green);
+}
+.btn-secondary:hover { background: var(--green-light); }
+
+/* ---------- 5. Hero (homepage banner) ---------- */
+.hero {
+  background: var(--green-light);
+  padding: 2.5rem 0;
+}
+.hero h1 { margin-top: 0; font-size: 1.9rem; }
+.hero p { font-size: 1.15rem; max-width: 60ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- 6. Card-based layout (the chosen UI) ----------
+   CSS Grid with auto-fit: cards wrap automatically from
+   1 column on mobile to 2-3 columns on larger screens. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 { margin-top: 0; }
+.card .card-icon { font-size: 2rem; }      /* emoji icons, hidden from screen readers in HTML */
+.card .btn { margin-top: auto; align-self: flex-start; }
+
+.tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green-dark);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+section { padding: 2rem 0; }
+
+/* ---------- 7. Event filter buttons ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.filter-btn[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+
+/* ---------- 8. Forms (booking wizard + contact) ---------- */
+.form-group { margin-bottom: 1.25rem; }
+
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.hint { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 0.3rem; }
+
+.error-msg { color: var(--error); font-weight: 600; font-size: 0.95rem; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
+
+/* Wizard progress indicator: "Step 1 of 3" */
+.progress {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.progress li {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  border-bottom: 4px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.progress li.active { border-color: var(--green); color: var(--green-dark); font-weight: 700; }
+.progress li.done { border-color: var(--green-dark); }
+
+.wizard-step[hidden] { display: none; }
+.wizard-buttons { display: flex; justify-content: space-between; gap: 0.75rem; }
+
+.summary-box, .success-box {
+  background: var(--green-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  background: var(--green-dark);
+  color: #fff;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+}
+.site-footer a { color: #fff; }
+
+/* ---------- 10. Larger screens (tablet / desktop) ---------- */
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }      /* hamburger not needed */
+  .main-nav { width: auto; }
+  .main-nav ul { display: flex; gap: 1.25rem; }   /* always visible, horizontal */
+  .main-nav a { border-top: none; padding: 0.5rem 0; }
+  .hero h1 { font-size: 2.5rem; }
+  .form-wrap { max-width: 640px; }
+}
+
+/* Respect users who ask their OS for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

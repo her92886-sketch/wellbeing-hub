@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book a free place at a community event.">
+  <title>Book an event | Community Wellbeing Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">🌿 Community Wellbeing Hub</a>
+      <!-- Hamburger button: only visible on small screens (see CSS) -->
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html" aria-current="page">Book</a></li>
+          <li><a href="news.html">News & Stories</a></li>
+          <li><a href="contact.html">Contact & Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="container form-wrap">
+        <h1>Book a place</h1>
+
+        <!-- Progress indicator: tells the user where they are in the process -->
+        <ol class="progress" aria-label="Booking progress">
+          <li class="active" aria-current="step">1. Choose event</li>
+          <li>2. Your details</li>
+          <li>3. Check &amp; confirm</li>
+        </ol>
+
+        <!-- novalidate: we use our own clearer error messages instead of the browser's -->
+        <form id="booking-form" novalidate>
+
+          <!-- STEP 1 -->
+          <div class="wizard-step">
+            <h2 tabindex="-1">Step 1 of 3: Choose an event</h2>
+            <div class="form-group">
+              <label for="event">Event</label>
+              <select id="event" name="event" required data-error="Please choose an event.">
+                <option value="">-- Select an event --</option>
+                <option value="mindfulness">Mindfulness for Beginners (Tue 12 Jan, 6–7pm)</option>
+                <option value="yoga">Chair Yoga (Thu 14 Jan, 10–11am)</option>
+                <option value="parents">Parent & Toddler Group (Fri 15 Jan, 9:30–11am)</option>
+                <option value="walk">Community Health Walk (Sat 16 Jan, 10am)</option>
+                <option value="coffee">Talk & Coffee Drop-in (Wed 20 Jan, 2–4pm)</option>
+                <option value="digital">Getting Online Workshop (Mon 25 Jan, 1–3pm)</option>
+              </select>
+              <p class="error-msg" id="event-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+              <label for="places">Number of places</label>
+              <p class="hint" id="places-hint">Maximum 4 per booking.</p>
+              <input type="number" id="places" name="places" min="1" max="4" value="1" required
+                     aria-describedby="places-hint" data-error="Please enter a number from 1 to 4.">
+              <p class="error-msg" id="places-error" role="alert"></p>
+            </div>
+            <div class="wizard-buttons">
+              <span></span>
+              <button type="button" class="btn" data-next>Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="wizard-step" hidden>
+            <h2 tabindex="-1">Step 2 of 3: Your details</h2>
+            <div class="form-group">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required data-error="Please enter your name.">
+              <p class="error-msg" id="name-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <p class="hint" id="email-hint">We'll send your confirmation here.</p>
+              <input type="email" id="email" name="email" autocomplete="email" required
+                     aria-describedby="email-hint" data-error="Please enter an email address like name@example.com.">
+              <p class="error-msg" id="email-error" role="alert"></p>
+            </div>
+            <div class="form-group">
+              <label for="needs">Access needs (optional)</label>
+              <textarea id="needs" name="needs" rows="3"></textarea>
+            </div>
+            <div class="wizard-buttons">
+              <button type="button" class="btn btn-secondary" data-back>Back</button>
+              <button type="button" class="btn" data-next>Next</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="wizard-step" hidden>
+            <h2 tabindex="-1">Step 3 of 3: Check your booking</h2>
+            <div class="summary-box" id="summary"></div>
+            <p>Need to change something? Use <strong>Back</strong>. Your answers are kept.</p>
+            <div class="wizard-buttons">
+              <button type="button" class="btn btn-secondary" data-back>Back</button>
+              <button type="submit" class="btn">Confirm booking</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="success-box" id="booking-success" hidden>
+          <h2 tabindex="-1">✅ Booking confirmed</h2>
+          <p>Thank you. In the real service a confirmation email would now be sent. (Prototype: no data is stored.)</p>
+          <a class="btn" href="events.html">Back to events</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Community Wellbeing Hub, 12 High Street · Open Mon–Fri 9am–5pm · <a href="tel:01234567890">01234 567890</a></p>
+      <p>If you are in crisis, call <a href="tel:999">999</a> or Samaritans free on <a href="tel:116123">116 123</a>.</p>
+      <p><small>University prototype for 505IT. Not a real service.</small></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

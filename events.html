@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free community workshops and activities.">
+  <title>Events | Community Wellbeing Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip link lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">🌿 Community Wellbeing Hub</a>
+      <!-- Hamburger button: only visible on small screens (see CSS) -->
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html" aria-current="page">Events</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="news.html">News & Stories</a></li>
+          <li><a href="contact.html">Contact & Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="container">
+        <h1>Upcoming events</h1>
+        <p>All events are free. Filter by type, then choose <strong>Book a place</strong>.</p>
+
+        <div class="filters" role="group" aria-label="Filter events by type">
+          <button class="btn btn-secondary filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button class="btn btn-secondary filter-btn" data-filter="mental-health" aria-pressed="false">Mental health</button>
+          <button class="btn btn-secondary filter-btn" data-filter="physical" aria-pressed="false">Physical activity</button>
+          <button class="btn btn-secondary filter-btn" data-filter="family" aria-pressed="false">Family support</button>
+          <button class="btn btn-secondary filter-btn" data-filter="digital" aria-pressed="false">Digital skills</button>
+        </div>
+        <!-- aria-live: screen readers announce changes to this text -->
+        <p id="filter-status" aria-live="polite">Showing 6 events</p>
+
+        <ul class="card-grid">
+        <li class="card event-card" data-category="mental-health">
+          <p><span class="tag">Mental health</span></p>
+          <h3>Mindfulness for Beginners</h3>
+          <p><strong>When:</strong> Tue 12 Jan, 6–7pm<br><strong>Where:</strong> Hub Room 1</p>
+          <p>A gentle introduction to breathing and relaxation techniques. No experience needed.</p>
+          <a class="btn" href="booking.html?event=mindfulness">Book a place<span class="visually-hidden"> for Mindfulness for Beginners</span></a>
+        </li>
+        <li class="card event-card" data-category="physical">
+          <p><span class="tag">Physical activity</span></p>
+          <h3>Chair Yoga</h3>
+          <p><strong>When:</strong> Thu 14 Jan, 10–11am<br><strong>Where:</strong> Hub Hall</p>
+          <p>Seated yoga suitable for all mobility levels.</p>
+          <a class="btn" href="booking.html?event=yoga">Book a place<span class="visually-hidden"> for Chair Yoga</span></a>
+        </li>
+        <li class="card event-card" data-category="family">
+          <p><span class="tag">Family support</span></p>
+          <h3>Parent & Toddler Group</h3>
+          <p><strong>When:</strong> Fri 15 Jan, 9:30–11am<br><strong>Where:</strong> Hub Play Room</p>
+          <p>Play, chat and support for parents and carers of under-5s.</p>
+          <a class="btn" href="booking.html?event=parents">Book a place<span class="visually-hidden"> for Parent & Toddler Group</span></a>
+        </li>
+        <li class="card event-card" data-category="physical">
+          <p><span class="tag">Physical activity</span></p>
+          <h3>Community Health Walk</h3>
+          <p><strong>When:</strong> Sat 16 Jan, 10am<br><strong>Where:</strong> Meet at the Hub entrance</p>
+          <p>A 45-minute led walk around the park at an easy pace.</p>
+          <a class="btn" href="booking.html?event=walk">Book a place<span class="visually-hidden"> for Community Health Walk</span></a>
+        </li>
+        <li class="card event-card" data-category="mental-health">
+          <p><span class="tag">Mental health</span></p>
+          <h3>Talk & Coffee Drop-in</h3>
+          <p><strong>When:</strong> Wed 20 Jan, 2–4pm<br><strong>Where:</strong> Hub Café</p>
+          <p>An informal space to meet others and talk. Just turn up.</p>
+          <a class="btn" href="booking.html?event=coffee">Book a place<span class="visually-hidden"> for Talk & Coffee Drop-in</span></a>
+        </li>
+        <li class="card event-card" data-category="digital">
+          <p><span class="tag">Digital skills</span></p>
+          <h3>Getting Online Workshop</h3>
+          <p><strong>When:</strong> Mon 25 Jan, 1–3pm<br><strong>Where:</strong> Hub IT Room</p>
+          <p>Learn to book GP appointments and video call family. Tablets provided.</p>
+          <a class="btn" href="booking.html?event=digital">Book a place<span class="visually-hidden"> for Getting Online Workshop</span></a>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Community Wellbeing Hub, 12 High Street · Open Mon–Fri 9am–5pm · <a href="tel:01234567890">01234 567890</a></p>
+      <p>If you are in crisis, call <a href="tel:999">999</a> or Samaritans free on <a href="tel:116123">116 123</a>.</p>
+      <p><small>University prototype for 505IT. Not a real service.</small></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
